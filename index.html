@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Adventure of Solaris - An Educational Journey Through Space Weather</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-sun">🌟</div>
+            <h2>Preparing your space adventure...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <div class="volume-control">
+            <label for="master-volume">🔊</label>
+            <input type="range" id="master-volume" min="0" max="100" value="50" class="volume-slider">
+            <span id="volume-display">50%</span>
+        </div>
+        <button id="audio-toggle" class="audio-toggle">
+            <span class="audio-icon">🔊</span>
+            <span class="audio-label">Sound ON</span>
+        </button>
+        <button id="visualizer-toggle" class="visualizer-toggle">📊</button>
+    </div>
+
+    <!-- Canvas separado para evitar problemas de renderização -->
+    <div id="visualizer-container" class="visualizer-container" style="display: none;">
+        <canvas id="audio-visualizer" class="audio-visualizer" width="200" height="60"></canvas>
+    </div>
+
+    <div class="story-container">
+        <!-- Header -->
+        <header class="story-header">
+            <h1>The Great Adventure of Solaris</h1>
+            <p class="subtitle">An Educational Journey Through Space Weather</p>
+            
+            <!-- Hero Image -->
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&h=400&fit=crop" 
+                     alt="Beautiful solar flare and space weather visualization" 
+                     class="header-img">
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="page-counter">
+                    <span class="current-page">1</span> of <span class="total-pages">25</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Story Content -->
+        <main class="story-content">
+            <!-- Page 1: Team Introduction -->
+            <div class="story-page active" data-page="1" data-theme="introduction">
+                <div class="page-content">
+                    <h2>Meet Our Amazing Team of Space Explorers! 👨‍🚀👩‍🌾✈️🔬</h2>
+                    
+                    <!-- Team Photo -->
+                    <div class="page-image">
+                        <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=600&h=300&fit=crop" 
+                             alt="International Space Station orbiting Earth" 
+                             class="content-img">
+                        <p class="image-caption">The International Space Station - Sofia's workplace 408km above Earth</p>
+                    </div>
+                    
+                    <div class="character-gallery">
+                        <div class="character-card interactive-element" data-character="sofia">
+                            <div class="character-emoji">👩‍🚀</div>
+                            <h3>Sofia, 10 years old</h3>
+                            <p class="character-role">ISS Astronaut</p>
+                            <div class="character-detail">
+                                "Hi! I'm Sofia and I'm living an incredible adventure 408 km above Earth on the International Space Station! From here I can see auroras and feel the effects of space weather directly!"
+                            </div>
+                        </div>
+
+                        <div class="character-card interactive-element" data-character="pedro">
+                            <div class="character-emoji">👨‍🌾</div>
+                            <h3>Pedro, 9 years old</h3>
+                            <p class="character-role">Tech Farmer</p>
+                            <div class="character-detail">
+                                "I'm Pedro! I help my dad use GPS technology to plant soybeans and corn in the countryside. When there's a solar storm, the GPS goes crazy and we can't plant properly!"
+                            </div>
+                        </div>
+
+                        <div class="character-card interactive-element" data-character="ana">
+                            <div class="character-emoji">✈️</div>
+                            <h3>Captain Ana</h3>
+                            <p class="character-role">Aviation Pilot</p>
+                            <div class="character-detail">
+                                "I'm Captain Ana and I fly an Airbus A350 carrying passengers around the world. When there are solar storms, I need to change our polar routes to protect everyone on board!"
+                            </div>
+                        </div>
+
+                        <div class="character-card interactive-element" data-character="john">
+                            <div class="character-emoji">🔬</div>
+                            <h3>Dr. John</h3>
+                            <p class="character-role">NOAA Scientist</p>
+                            <div class="character-detail">
+                                "I'm Dr. John and I work at NOAA Space Weather Prediction Center. I monitor space weather 24 hours a day using satellites and instruments to protect our technology!"
+                            </div>
+                        </div>
+
+                        <div class="character-card interactive-element" data-character="maria">
+                            <div class="character-emoji">⚡</div>
+                            <h3>Maria</h3>
+                            <p class="character-role">Power Grid Operator</p>
+                            <div class="character-detail">
+                                "I'm Maria and I work in electrical grid control. When Solaris comes our way, I need to protect transformers to keep the lights on in the entire city!"
+                            </div>
+                        </div>
+
+                        <div class="character-card interactive-element" data-character="bruno">
+                            <div class="character-emoji">🛰️</div>
+                            <h3>Bruno</h3>
+                            <p class="character-role">Satellite Controller</p>
+                            <div class="character-detail">
+                                "Hello! I'm Bruno and I control 47 satellites from the Control Center in Colorado Springs. When there are solar storms, I put satellites in safe mode to protect them!"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intro-text">
+                        <p class="story-text">
+                            🌟 <strong>Welcome, space adventurers!</strong> We are a very special team that will learn about the fascinating world of space weather together with our friend Solaris!
+                        </p>
+                        <p class="story-text">
+                            Each of us lives and works with technologies that can be affected by our Sun. Let's discover together how solar storms travel through space and reach our beloved Earth, affecting GPS, airplanes, electrical power, and much more!
+                        </p>
+                        <p class="story-text highlight">
+                            🚀 Ready for this incredible scientific adventure? Let's begin!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Other pages will be created dynamically by JavaScript -->
+        </main>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <button id="prev-btn" class="nav-button" disabled>
+                <span class="nav-icon">←</span>
+                <span class="nav-text">Previous</span>
+            </button>
+            
+            <div class="nav-center">
+                <button id="home-btn" class="quick-action" title="Go to beginning">🏠</button>
+                <button id="random-btn" class="quick-action" title="Random page">🎲</button>
+                <button id="achievements-btn" class="quick-action" title="View achievements">🏆</button>
+            </div>
+            
+            <button id="next-btn" class="nav-button">
+                <span class="nav-text">Next</span>
+                <span class="nav-icon">→</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div id="welcome-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🌟 Welcome to The Great Adventure of Solaris!</h2>
+            </div>
+            <div class="modal-body">
+                <p>An educational journey through the fascinating world of space weather!</p>
+                <ul>
+                    <li>📖 25 pages of interactive story</li>
+                    <li>🎵 Realistic sounds based on scientific data</li>
+                    <li>👥 7 unique characters</li>
+                    <li>🏆 Achievement system</li>
+                    <li>🌌 Learn about space weather phenomena</li>
+                </ul>
+                <p><strong>Use arrow keys or click buttons to navigate!</strong></p>
+            </div>
+            <button id="start-adventure" class="modal-button">🚀 Start Adventure!</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
